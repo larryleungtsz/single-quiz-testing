@@ -218,7 +218,8 @@ header h1 {
 }
 
 .q61-record-actions .q61-record,
-.q61-record-actions .q61-submit {
+.q61-record-actions .q61-submit,
+.q61-record-actions .q61-skip {
   flex: 1 1 8rem;
   width: auto;
   min-height: 48px;
@@ -227,7 +228,8 @@ header h1 {
   touch-action: manipulation;
 }
 
-.q61-submit[hidden] { display: none !important; }
+.q61-submit[hidden],
+.q61-skip[hidden] { display: none !important; }
 
 .quiz-feedback { min-height: 1.4em; margin-top: 0.5rem; }
 
