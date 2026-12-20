@@ -8,6 +8,7 @@
   var STOP_LABEL = '停止錄音';
   var REDO_LABEL = '再錄';
   var SUBMIT_LABEL = '提交';
+  var SKIP_LABEL = '暫時跳過';
   var REPLAY_LABEL = '重聽自己';
   var STATUS_IDLE = '錄音將會分析你嘅語言能力';
   var STATUS_REC = '錄音中…';
@@ -238,6 +239,9 @@
     var submit = el('button', 'btn btn-primary q61-submit', SUBMIT_LABEL);
     submit.type = 'button';
     submit.hidden = true;
+    var skip = el('button', 'btn q61-skip', SKIP_LABEL);
+    skip.type = 'button';
+    skip.hidden = true;
 
     function revoke() {
       if (objectUrl) {
@@ -270,9 +274,14 @@
       submit.hidden = true;
     }
 
+    function syncSkip() {
+      skip.hidden = status.textContent !== STATUS_NO_MIC;
+    }
+
     function failMic(msg) {
       status.textContent = msg;
       recordBtn.textContent = hasTake ? REDO_LABEL : RECORD_LABEL;
+      syncSkip();
     }
 
     recordBtn.addEventListener('click', function () {
@@ -334,6 +343,7 @@
             playback.appendChild(el('p', 'hint', REPLAY_LABEL));
             playback.appendChild(taken);
             status.textContent = STATUS_DONE;
+            syncSkip();
             recordBtn.textContent = REDO_LABEL;
             finishedTake = {
               blob: blob,
@@ -360,6 +370,7 @@
           playback.innerHTML = '';
           recordBtn.textContent = STOP_LABEL;
           status.textContent = STATUS_REC;
+          syncSkip();
         },
         function () {
           arming = false;
@@ -393,7 +404,15 @@
       }
     });
 
+    skip.addEventListener('click', function () {
+      if (disposed || skip.hidden || submitted) return;
+      submitted = true;
+      dispose();
+      leaveToHome();
+    });
+
     actions.appendChild(recordBtn);
+    actions.appendChild(skip);
     actions.appendChild(submit);
     recordBox.appendChild(status);
     recordBox.appendChild(playback);
@@ -445,6 +464,9 @@
     STOP_LABEL: STOP_LABEL,
     REDO_LABEL: REDO_LABEL,
     SUBMIT_LABEL: SUBMIT_LABEL,
+    SKIP_LABEL: SKIP_LABEL,
+    STATUS_NO_MIC: STATUS_NO_MIC,
+    STATUS_UNSUPPORTED: STATUS_UNSUPPORTED,
     REPLAY_LABEL: REPLAY_LABEL,
     QUIZ_ID: QUIZ_ID,
     OBJECTIVE: OBJECTIVE,
