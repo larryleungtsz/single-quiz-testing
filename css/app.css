@@ -158,6 +158,77 @@ header h1 {
   border-radius: 4px;
 }
 
+.q61-preview .tap-img {
+  cursor: default;
+  pointer-events: none;
+}
+
+.q61-remember {
+  width: 100%;
+  min-height: 48px;
+  margin: 0.75rem 0 0;
+  font-size: 1.1rem;
+  touch-action: manipulation;
+}
+
+.q61-instruction {
+  margin: 0 0 0.85rem;
+  font-size: 1.15rem;
+  line-height: 1.45;
+  text-align: center;
+}
+
+.record-box { margin-top: 0.75rem; }
+.record-status { color: var(--muted); font-size: 0.9rem; margin: 0.25rem 0; }
+.record-playback { margin-top: 0.4rem; }
+.record-playback audio { width: 100%; }
+.record-playback .hint {
+  margin: 0.35rem 0 0.25rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.btn.q4-record,
+.btn.q61-record {
+  background: #e03131;
+  border-color: #e03131;
+  color: #fff;
+  font-weight: 700;
+}
+
+.btn.q61-record {
+  width: 100%;
+  min-height: 48px;
+  margin: 0.45rem 0 0;
+  font-size: 1.1rem;
+  touch-action: manipulation;
+}
+
+.q61-record-box .record-status {
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.q61-record-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 0.6rem;
+  margin-top: 0.45rem;
+}
+
+.q61-record-actions .q61-record,
+.q61-record-actions .q61-submit {
+  flex: 1 1 8rem;
+  width: auto;
+  min-height: 48px;
+  margin: 0;
+  font-size: 1.1rem;
+  touch-action: manipulation;
+}
+
+.q61-submit[hidden] { display: none !important; }
+
 .quiz-feedback { min-height: 1.4em; margin-top: 0.5rem; }
 
 .quiz-feedback.q60-fail {
