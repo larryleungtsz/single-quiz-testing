@@ -33,6 +33,7 @@ const quizFiles = fs.readdirSync(path.join(root, 'data/quizzes')).filter(functio
 assert.deepStrictEqual(quizFiles.sort(), [
   'q60-goku-yifa-to-sounding-object-v1.json',
   'q61-goku-sounding-object-to-speaking-v1.json',
+  'q62-goku-sentence-scene-setting-speaking-v1.json',
 ]);
 assert.strictEqual(quiz.q_number, 'Q61');
 assert.strictEqual(quiz.direction, 'sounding object → Speaking');

@@ -1,6 +1,6 @@
 # single quiz testing
 
-呢個係測試站。主頁列出 Q60 同 Q61，撳入去就可以直接打開。冇時間表、冇等候鐘數、冇練習隊列。
+呢個係測試站。主頁列出 Q60、Q61 同 Q62，撳入去就可以直接打開。冇時間表、冇等候鐘數、冇練習隊列。
 
 | | |
 |---|---|
@@ -9,7 +9,7 @@
 
 頁頂有固定橙色橫額：**TEST / 測試 · single quiz testing · 測試題庫 · 唔係正式練習站**。
 
-呢個站同 [larrytesting](https://github.com/larryleungtsz/larrytesting) 分開。larrytesting 係另一個測試站，跑成條 T1–T3 時間表。呢度而家有 Q60 同 Q61，冇時間表、冇等候鐘數、冇練習隊列。
+呢個站同 [larrytesting](https://github.com/larryleungtsz/larrytesting) 分開。larrytesting 係另一個測試站，跑成條 T1–T3 時間表。呢度而家有 Q60、Q61 同 Q62，冇時間表、冇等候鐘數、冇練習隊列。
 
 ## Q60 `q60-goku-yifa-to-sounding-object-v1`
 
@@ -35,5 +35,23 @@ sounding object → Speaking。只出極く。題名未定。
 - 撳「暫時跳過」唔寄錄音，直接返主頁，同 Q61 提交／Q60 下一題去同一個 `index.html`。
 - 撳「提交」先寄而家呢段錄音，然後直接返主頁。唔出「聽正確答案」，亦唔播官方 chunk 音。停低錄音同再錄都唔寄信。
 - 寄信跟 Q54 同一個測試站 relay：POST https://q34-test-site-relay.larrytesting.workers.dev 。檔名 `Q61_極く_{yyyyMMdd-HHmmss}_HKT.{ext}`，時間用香港時間。而家呢個 relay 未接受 Q61，會回 `invalid_quiz`。寄唔到都要離開呢題。未改 relay worker。
+
+## Q62 `q62-goku-sentence-scene-setting-speaking-v1`
+
+句子級口語。一次一題。題名未定。
+
+- 題目畫面只出提示，唔出目標日文句「極く狭い路地の奥にひっそりとある店で、」。
+- 提示原文已鎖：「如果有人講「ZZZ」而你想用日文表達交代場景，鋪墊下文，咁你用日文會點講?」。「交代場景，鋪墊下文」已鎖。
+- 每次打開，用 `Math.random` 從下面三句抽一句，放入「」入面，保留引號：
+  1. 聽朋友講有間好難搵嘅小店。
+  2. 行完主街之後，我轉入後面嗰條小路。
+  3. 地圖標得唔清，我靠住口碑去搵。
+- 預期錄音係「極く狭い路地の奥にひっそりとある店で、」，包括句末「で、」。
+- 錄音跟 Q61。開始掣寫「開始錄音」。錄緊嗰陣同一個掣寫「停止錄音」。冇自動停止。重錄掣寫「再錄」。
+- 第一次錄完之後，錄音掣變「再錄」，「提交」出現喺「再錄」旁邊，並有「重聽自己」。未錄完之前，「提交」係收埋。
+- 如果畫面出「未開到咪。」，錄音掣旁邊出「暫時跳過」。未失敗之前收埋。錄成功都唔出。之後再開到咪就收返。再試仍然出「未開到咪。」就再出，包括錄音掣寫「再錄」嗰陣。瀏覽器未支援錄音而出「呢個瀏覽器未支援錄音。」就唔出「暫時跳過」，除非畫面同時係「未開到咪。」。
+- 撳「暫時跳過」唔寄錄音，直接返主頁，同 Q62 提交／Q61 提交／Q60 下一題去同一個 `index.html`。
+- 撳「提交」先寄而家呢段錄音，然後直接返主頁。唔出「聽正確答案」，亦唔播正確答案。停低錄音同再錄都唔寄信。
+- 寄信跟 Q61 同一個測試站 relay：POST https://q34-test-site-relay.larrytesting.workers.dev 。檔名 `Q62_{yyyyMMdd-HHmmss}_HKT.{ext}`，時間用香港時間。payload 保留 Q61 欄位，並加上今次抽中嘅 ZZZ 同完整提示。而家呢個 relay 未接受 Q62，會回 `invalid_quiz`。寄唔到都要離開呢題。未改 relay worker。
 
 GitHub Pages 由 `main` 分支根目錄發佈，同 larrytesting 一樣。呢個站唔用 `website-manager-progress-v2-test`。
