@@ -231,6 +231,52 @@ header h1 {
 .q61-submit[hidden],
 .q61-skip[hidden] { display: none !important; }
 
+.q62-instruction {
+  margin: 0 0 0.85rem;
+  font-size: 1.15rem;
+  line-height: 1.45;
+  text-align: left;
+}
+
+.btn.q62-record {
+  background: #e03131;
+  border-color: #e03131;
+  color: #fff;
+  font-weight: 700;
+  width: 100%;
+  min-height: 48px;
+  margin: 0.45rem 0 0;
+  font-size: 1.1rem;
+  touch-action: manipulation;
+}
+
+.q62-record-box .record-status {
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.q62-record-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 0.6rem;
+  margin-top: 0.45rem;
+}
+
+.q62-record-actions .q62-record,
+.q62-record-actions .q62-submit,
+.q62-record-actions .q62-skip {
+  flex: 1 1 8rem;
+  width: auto;
+  min-height: 48px;
+  margin: 0;
+  font-size: 1.1rem;
+  touch-action: manipulation;
+}
+
+.q62-submit[hidden],
+.q62-skip[hidden] { display: none !important; }
+
 .quiz-feedback { min-height: 1.4em; margin-top: 0.5rem; }
 
 .quiz-feedback.q60-fail {
